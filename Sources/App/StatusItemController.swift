@@ -74,6 +74,19 @@ final class StatusItemController: NSObject {
         }
 
         menu.addItem(.separator())
+        let backdropHeader = NSMenuItem(title: "Backdrop", action: nil, keyEquivalent: "")
+        backdropHeader.isEnabled = false
+        menu.addItem(backdropHeader)
+        for (index, style) in GlassSettings.Backdrop.allCases.enumerated() {
+            let entry = NSMenuItem(title: style.title, action: #selector(pickBackdrop(_:)), keyEquivalent: "")
+            entry.target = self
+            entry.tag = index
+            entry.indentationLevel = 1
+            entry.state = glass.backdrop == style ? .on : .off
+            menu.addItem(entry)
+        }
+
+        menu.addItem(.separator())
         let quit = NSMenuItem(title: "Quit Sound Mixer", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         menu.addItem(quit)
 
@@ -85,6 +98,10 @@ final class StatusItemController: NSObject {
     @objc private func followSystem() {
         GlassSettings.shared.followSystem = true
         GlassSettings.shared.refresh()
+    }
+
+    @objc private func pickBackdrop(_ sender: NSMenuItem) {
+        GlassSettings.shared.backdrop = GlassSettings.Backdrop.allCases[sender.tag]
     }
 
     @objc private func pickPreset(_ sender: NSMenuItem) {

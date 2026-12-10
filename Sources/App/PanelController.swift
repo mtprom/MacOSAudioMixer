@@ -52,19 +52,19 @@ final class FloatingPanel: NSPanel {
 /// `state = .active` keeps it vivid even though we're a non-activating panel.
 private struct CCBackdrop: NSViewRepresentable {
     var radius: CGFloat
-    var dark: Bool
+    var material: NSVisualEffectView.Material
 
     func makeNSView(context: Context) -> NSVisualEffectView {
         let v = NSVisualEffectView()
         v.blendingMode = .behindWindow
         v.state = .active
         v.maskImage = Self.mask(radius: radius)
-        v.material = dark ? .hudWindow : .popover
+        v.material = material
         return v
     }
 
     func updateNSView(_ v: NSVisualEffectView, context: Context) {
-        v.material = dark ? .hudWindow : .popover
+        v.material = material
     }
 
     static func mask(radius: CGFloat) -> NSImage {
@@ -94,7 +94,13 @@ private struct PanelRoot: View {
             .environmentObject(model.devices)
             .environment(\.appearsActive, true)
             .padding(14)
-            .background(CCBackdrop(radius: 34, dark: scheme == .dark).opacity(glass.backdropOpacity))
+            .background {
+                if let material = glass.backdrop.material {
+                    CCBackdrop(radius: 34, material: material)
+                        .overlay(Color.black.opacity(glass.backdropDim)
+                            .clipShape(RoundedRectangle(cornerRadius: 34, style: .continuous)))
+                }
+            }
             .fixedSize(horizontal: true, vertical: true)
             .onGeometryChange(for: CGSize.self, of: { $0.size }) { size in onSize(size) }
             // If the window is ever shorter than the content, keep the top visible.

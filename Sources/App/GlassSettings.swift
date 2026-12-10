@@ -21,6 +21,30 @@ final class GlassSettings: ObservableObject {
     @Published var manualLevel: Double {
         didSet { UserDefaults.standard.set(manualLevel, forKey: "glass.manualLevel") }
     }
+
+    /// The blurred layer behind the modules (Control Center has one too).
+    enum Backdrop: String, CaseIterable {
+        case controlCenter, frosted, dark, none
+        var title: String {
+            switch self {
+            case .controlCenter: return "Control Center"
+            case .frosted: return "Frosted"
+            case .dark: return "Dark"
+            case .none: return "None"
+            }
+        }
+        var material: NSVisualEffectView.Material? {
+            switch self {
+            case .controlCenter: return .fullScreenUI   // light blur, little tint: text behind stays visible
+            case .frosted: return .popover
+            case .dark: return .hudWindow
+            case .none: return nil
+            }
+        }
+    }
+    @Published var backdrop: Backdrop {
+        didSet { UserDefaults.standard.set(backdrop.rawValue, forKey: "glass.backdrop") }
+    }
     /// The system setting, if we could find it.
     @Published private(set) var systemLevel: Double?
     @Published private(set) var systemKey: String?
@@ -32,9 +56,11 @@ final class GlassSettings: ObservableObject {
     ]
 
     private init() {
-        UserDefaults.standard.register(defaults: ["glass.followSystem": true, "glass.manualLevel": 0.25])
+        UserDefaults.standard.register(defaults: ["glass.followSystem": true, "glass.manualLevel": 0.25,
+                                                  "glass.backdrop": Backdrop.controlCenter.rawValue])
         followSystem = UserDefaults.standard.bool(forKey: "glass.followSystem")
         manualLevel = UserDefaults.standard.double(forKey: "glass.manualLevel")
+        backdrop = Backdrop(rawValue: UserDefaults.standard.string(forKey: "glass.backdrop") ?? "") ?? .controlCenter
         refresh()
         // System Settings posts these when appearance-related preferences change.
         // AppKit posts this locally when the Liquid Glass setting changes.
@@ -114,6 +140,6 @@ final class GlassSettings: ObservableObject {
         return interactive ? g.interactive() : g
     }
 
-    /// How strong Control Center's dimmed backdrop behind the modules is.
-    var backdropOpacity: Double { 0.55 + 0.45 * min(max(level, 0), 1) }
+    /// Extra dimming on top of the backdrop, only toward the tinted end of the slider.
+    var backdropDim: Double { max(0, min(level, 1) - 0.6) * 0.5 }
 }
