@@ -17,11 +17,13 @@ struct AppSession: Identifiable, Equatable {
     var muted: Bool
     /// False for apps we deliberately never tap (calling apps: tapping breaks echo cancellation).
     var isControllable: Bool
+    /// Pinned apps always show (at the top), even when silent or not running.
+    var isPinned: Bool = false
 
     static func == (a: AppSession, b: AppSession) -> Bool {
         a.id == b.id && a.name == b.name && a.processObjects == b.processObjects &&
         a.isPlaying == b.isPlaying && a.volume == b.volume && a.muted == b.muted &&
-        a.isControllable == b.isControllable
+        a.isControllable == b.isControllable && a.isPinned == b.isPinned
     }
 }
 
@@ -69,6 +71,10 @@ final class MixerModel: ObservableObject {
     let devices = DeviceManager()
 
     private var saved: [String: SavedLevel] = [:]
+    /// Pinned app keys (bundle ids), in the order they were pinned.
+    @Published private(set) var pinned: [String] = UserDefaults.standard.stringArray(forKey: "pinnedApps") ?? []
+    /// Name/icon for pinned apps that aren't running, looked up once.
+    private var appInfoCache: [String: (name: String, icon: NSImage)] = [:]
     private var taps: [String: AppTap] = [:]
     private var lastHeard: [String: Date] = [:]
     private var goneSince: [String: Date] = [:]
@@ -179,12 +185,27 @@ final class MixerModel: ObservableObject {
         for key in groups.keys { groups[key]!.processObjects.sort() }
         for (key, g) in groups where g.isPlaying { lastHeard[key] = now }
 
-        // Show apps that played in the last 30 s, plus anything the user has adjusted.
-        let visible = groups.values.filter { g in
+        // Pinned apps that aren't making sound (or aren't running) still get a tile.
+        let pinnedSet = Set(pinned)
+        var shown = groups
+        for key in pinned where shown[key] == nil {
+            guard let info = appInfo(for: key) else { continue }
+            let level = saved[key] ?? SavedLevel(volume: 1, muted: false)
+            shown[key] = AppSession(id: key, name: info.name, icon: info.icon, processObjects: [],
+                                    isPlaying: false, volume: level.volume, muted: level.muted,
+                                    isControllable: !neverTap.contains(key))
+        }
+        for key in shown.keys { shown[key]!.isPinned = pinnedSet.contains(key) }
+
+        // Show pinned apps, apps that played in the last 30 s, and anything the user has adjusted.
+        let pinOrder = Dictionary(uniqueKeysWithValues: pinned.enumerated().map { ($1, $0) })
+        let visible = shown.values.filter { g in
             let recent = lastHeard[g.id].map { now.timeIntervalSince($0) < 30 } ?? false
-            return g.isPlaying || recent || g.volume < 0.999 || g.muted
+            return g.isPinned || g.isPlaying || recent || g.volume < 0.999 || g.muted
         }
         .sorted { a, b in
+            if a.isPinned != b.isPinned { return a.isPinned }
+            if a.isPinned, let ia = pinOrder[a.id], let ib = pinOrder[b.id] { return ia < ib }
             if a.isPlaying != b.isPlaying { return a.isPlaying }
             return a.name.localizedStandardCompare(b.name) == .orderedAscending
         }
@@ -297,6 +318,35 @@ final class MixerModel: ObservableObject {
         sessions[i].muted.toggle()
         persist(sessions[i])
         refresh()
+    }
+
+    // MARK: Pinning
+
+    func isPinned(_ id: String) -> Bool { pinned.contains(id) }
+
+    func togglePin(_ id: String) {
+        if let i = pinned.firstIndex(of: id) {
+            pinned.remove(at: i)
+        } else {
+            if let s = sessions.first(where: { $0.id == id }) { appInfoCache[id] = (s.name, s.icon) }
+            pinned.append(id)
+        }
+        UserDefaults.standard.set(pinned, forKey: "pinnedApps")
+        refresh()
+    }
+
+    /// Name and icon for an app that isn't currently running.
+    private func appInfo(for key: String) -> (name: String, icon: NSImage)? {
+        if let cached = appInfoCache[key] { return cached }
+        var info: (name: String, icon: NSImage)?
+        if key == systemSoundsKey {
+            info = ("System Sounds", NSImage(systemSymbolName: "bell.fill", accessibilityDescription: "System Sounds") ?? NSImage())
+        } else if let url = NSWorkspace.shared.urlForApplication(withBundleIdentifier: key) {
+            let name = FileManager.default.displayName(atPath: url.path).replacingOccurrences(of: ".app", with: "")
+            info = (name, NSWorkspace.shared.icon(forFile: url.path))
+        }
+        if let info { appInfoCache[key] = info }
+        return info
     }
 
     /// True when every app that can be controlled is muted.

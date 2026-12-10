@@ -280,6 +280,7 @@ private struct DeviceRow: View {
 private struct AppTile: View {
     @EnvironmentObject var model: MixerModel
     let session: AppSession
+    @State private var hovering = false
 
     private var percentText: String {
         if !session.isControllable { return "System" }
@@ -307,6 +308,21 @@ private struct AppTile: View {
                     .lineLimit(1)
                     .foregroundStyle(session.isPlaying ? .primary : .secondary)
                 Spacer(minLength: 4)
+                if session.isPinned || hovering {
+                    Button { model.togglePin(session.id) } label: {
+                        Image(systemName: session.isPinned ? "pin.fill" : "pin")
+                            .font(.system(size: 10, weight: .semibold))
+                            .rotationEffect(.degrees(45))
+                            .frame(width: 16, height: 16)
+                            .contentShape(Rectangle())
+                            .contentTransition(.symbolEffect(.replace))
+                    }
+                    .buttonStyle(.plain)
+                    .foregroundStyle(session.isPinned ? AnyShapeStyle(Color.accentColor) : AnyShapeStyle(.tertiary))
+                    .help(session.isPinned ? "Unpin \(session.name)" : "Pin \(session.name) to always show it")
+                    .accessibilityLabel(session.isPinned ? "Unpin \(session.name)" : "Pin \(session.name)")
+                    .transition(.opacity)
+                }
                 Text(percentText)
                     .font(.system(size: 11, weight: .medium))
                     .monospacedDigit()
@@ -336,7 +352,9 @@ private struct AppTile: View {
         .padding(.bottom, 12)
         .frame(maxWidth: .infinity, alignment: .leading)
         .glassPlatter(CCMetrics.tileRadius)
+        .onHover { h in withAnimation(.easeOut(duration: 0.15)) { hovering = h } }
         .contextMenu {
+            Button(session.isPinned ? "Unpin" : "Pin to Mixer") { model.togglePin(session.id) }
             Button(session.muted ? "Unmute" : "Mute") { model.toggleMute(session.id) }
             Button("Reset to 100%") { model.setVolume(1, for: session.id) }
         }
