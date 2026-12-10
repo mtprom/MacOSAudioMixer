@@ -35,7 +35,7 @@ final class GlassSettings: ObservableObject {
         }
         var material: NSVisualEffectView.Material? {
             switch self {
-            case .controlCenter: return .fullScreenUI   // light blur, little tint: text behind stays visible
+            case .controlCenter: return nil   // drawn by BackdropBlur (plain blur, no frosting)
             case .frosted: return .popover
             case .dark: return .hudWindow
             case .none: return nil
@@ -133,7 +133,7 @@ final class GlassSettings: ObservableObject {
         let l = min(max(level, 0), 1)
         let useClear = l < 0.6
         var g: Glass = useClear ? .clear : .regular
-        let tint = useClear ? l * 0.25 : 0.08 + (l - 0.6) * 0.6
+        let tint = useClear ? l * 0.1 : 0.06 + (l - 0.6) * 0.6
         if tint > 0.01 {
             g = g.tint((dark ? Color.black : Color.white).opacity(tint))
         }
@@ -142,4 +142,8 @@ final class GlassSettings: ObservableObject {
 
     /// Extra dimming on top of the backdrop, only toward the tinted end of the slider.
     var backdropDim: Double { max(0, min(level, 1) - 0.6) * 0.5 }
+
+    /// Control Center backdrop: plain blur whose strength and dimming follow the slider.
+    var ccBlurRadius: CGFloat { 10 + 10 * CGFloat(min(max(level, 0), 1)) }   // 10 clear … 20 tinted
+    var ccDim: Double { 0.04 + 0.22 * min(max(level, 0), 1) }
 }

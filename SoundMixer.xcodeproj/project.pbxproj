@@ -11,6 +11,10 @@
 			isa = PBXBuildFile;
 			fileRef = 92FBEE698DFCC724F09B9A01;
 		};
+		281E0BBDDB3F6BC4C74B72CA = {
+			isa = PBXBuildFile;
+			fileRef = 54958801EDA53F0DFC621700;
+		};
 		4817E374F2E98B224A0A08B1 = {
 			isa = PBXBuildFile;
 			fileRef = 6E4C3BC8237FA062A4D176D4;
@@ -122,6 +126,12 @@
 			isa = PBXFileReference;
 			lastKnownFileType = text.plist.entitlements;
 			path = SoundMixerControl.entitlements;
+			sourceTree = "<group>";
+		};
+		54958801EDA53F0DFC621700 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = BackdropBlur.swift;
 			sourceTree = "<group>";
 		};
 		677F7CC1141E4717D9516158 = {
@@ -254,6 +264,7 @@
 			children = (
 				EB3F34FCEA1DB36B76764A47,
 				677F7CC1141E4717D9516158,
+				54958801EDA53F0DFC621700,
 				6E4C3BC8237FA062A4D176D4,
 				AC0F363FBBA9745DD6FBF733,
 				C0CF128EA1CA96825B3FF412,
@@ -372,6 +383,7 @@
 			files = (
 				A4A1DF151E56ED6601EC414A,
 				97EF67428F81FE115D20048C,
+				281E0BBDDB3F6BC4C74B72CA,
 				4817E374F2E98B224A0A08B1,
 				B5BDEF73093C5F3A495907AA,
 				6C42F08D391A80B4DFFEC760,

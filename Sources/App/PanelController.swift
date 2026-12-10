@@ -95,7 +95,11 @@ private struct PanelRoot: View {
             .environment(\.appearsActive, true)
             .padding(14)
             .background {
-                if let material = glass.backdrop.material {
+                if glass.backdrop == .controlCenter {
+                    BackdropBlur(radius: 34, blur: glass.ccBlurRadius, saturation: 1.7)
+                        .overlay(Color.black.opacity(glass.ccDim)
+                            .clipShape(RoundedRectangle(cornerRadius: 34, style: .continuous)))
+                } else if let material = glass.backdrop.material {
                     CCBackdrop(radius: 34, material: material)
                         .overlay(Color.black.opacity(glass.backdropDim)
                             .clipShape(RoundedRectangle(cornerRadius: 34, style: .continuous)))
