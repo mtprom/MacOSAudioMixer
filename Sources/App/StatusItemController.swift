@@ -86,6 +86,10 @@ final class StatusItemController: NSObject {
             menu.addItem(entry)
         }
 
+        let strength = NSMenuItem()
+        strength.view = backdropSliderView(value: glass.backdropStrength, enabled: glass.backdrop == .controlCenter)
+        menu.addItem(strength)
+
         menu.addItem(.separator())
         let quit = NSMenuItem(title: "Quit Sound Mixer", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         menu.addItem(quit)
@@ -98,6 +102,33 @@ final class StatusItemController: NSObject {
     @objc private func followSystem() {
         GlassSettings.shared.followSystem = true
         GlassSettings.shared.refresh()
+    }
+
+    /// "Clearer ⟷ Blurrier" slider shown inside the menu; updates the open panel live.
+    private func backdropSliderView(value: Double, enabled: Bool) -> NSView {
+        let container = NSView(frame: NSRect(x: 0, y: 0, width: 240, height: 30))
+        let left = NSTextField(labelWithString: "Clearer")
+        let right = NSTextField(labelWithString: "Blurrier")
+        for label in [left, right] {
+            label.font = .systemFont(ofSize: 11)
+            label.textColor = .secondaryLabelColor
+        }
+        let slider = NSSlider(value: value, minValue: 0, maxValue: 1, target: self, action: #selector(backdropSliderChanged(_:)))
+        slider.isContinuous = true
+        slider.controlSize = .small
+        slider.isEnabled = enabled
+        let stack = NSStackView(views: [left, slider, right])
+        stack.orientation = .horizontal
+        stack.spacing = 6
+        stack.edgeInsets = NSEdgeInsets(top: 0, left: 28, bottom: 0, right: 14)
+        stack.frame = container.bounds
+        stack.autoresizingMask = [.width, .height]
+        container.addSubview(stack)
+        return container
+    }
+
+    @objc private func backdropSliderChanged(_ sender: NSSlider) {
+        GlassSettings.shared.backdropStrength = sender.doubleValue
     }
 
     @objc private func pickBackdrop(_ sender: NSMenuItem) {
