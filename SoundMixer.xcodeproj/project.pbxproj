@@ -1,0 +1,526 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		2344DD142692D198FB8480E8 = {
+			isa = PBXBuildFile;
+			fileRef = 92FBEE698DFCC724F09B9A01;
+		};
+		4817E374F2E98B224A0A08B1 = {
+			isa = PBXBuildFile;
+			fileRef = 6E4C3BC8237FA062A4D176D4;
+		};
+		72814183C4533766176FF17D = {
+			isa = PBXBuildFile;
+			fileRef = 2AFC6C7C6C980C8289A88D40;
+		};
+		7F429060B67EAE3910064A74 = {
+			isa = PBXBuildFile;
+			fileRef = B11C9630F646E4989842D68E;
+		};
+		941D6996CEEDC897A5C19B2C = {
+			isa = PBXBuildFile;
+			fileRef = 96D835E0C0A2B84ED9236D83;
+			settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); };
+		};
+		97EF67428F81FE115D20048C = {
+			isa = PBXBuildFile;
+			fileRef = 677F7CC1141E4717D9516158;
+		};
+		A4A1DF151E56ED6601EC414A = {
+			isa = PBXBuildFile;
+			fileRef = EB3F34FCEA1DB36B76764A47;
+		};
+		B1A527C105A0D8A2D915C3B7 = {
+			isa = PBXBuildFile;
+			fileRef = 2AFC6C7C6C980C8289A88D40;
+		};
+		B5BDEF73093C5F3A495907AA = {
+			isa = PBXBuildFile;
+			fileRef = AC0F363FBBA9745DD6FBF733;
+		};
+		CDDE94EE9C48E49A3898F594 = {
+			isa = PBXBuildFile;
+			fileRef = 2D0CFECCF87EDD0F19221CD7;
+		};
+		CE60F7943DF8A6A2AEFB5242 = {
+			isa = PBXBuildFile;
+			fileRef = 0A9BCF1A58FB570666D99AB5;
+		};
+		EE3B12FC1B95250405305747 = {
+			isa = PBXBuildFile;
+			fileRef = 0A8F553F7F378E3F4435BAA3;
+		};
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		F1D66FDB71544B0E51ACD5A7 = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 46F86FAA6BBF9AC94A7E4595;
+			proxyType = 1;
+			remoteGlobalIDString = 9F21B7C120063E806DFBDC88;
+			remoteInfo = SoundMixerControl;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		BAE1492BDE49D13FF7E211EB = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				941D6996CEEDC897A5C19B2C,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		0A8F553F7F378E3F4435BAA3 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = MixerPanel.swift;
+			sourceTree = "<group>";
+		};
+		0A9BCF1A58FB570666D99AB5 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = SoundMixerControl.swift;
+			sourceTree = "<group>";
+		};
+		2AFC6C7C6C980C8289A88D40 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = ShowMixerIntent.swift;
+			sourceTree = "<group>";
+		};
+		2D0CFECCF87EDD0F19221CD7 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = MixerModel.swift;
+			sourceTree = "<group>";
+		};
+		40C1506666BB80A217C03B7B = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.application;
+			includeInIndex = 0;
+			path = SoundMixer.app;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		50B25D506408DC93CBE71520 = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.entitlements;
+			path = SoundMixerControl.entitlements;
+			sourceTree = "<group>";
+		};
+		677F7CC1141E4717D9516158 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = AppTap.swift;
+			sourceTree = "<group>";
+		};
+		6E4C3BC8237FA062A4D176D4 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = CoreAudioSupport.swift;
+			sourceTree = "<group>";
+		};
+		92FBEE698DFCC724F09B9A01 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = PanelController.swift;
+			sourceTree = "<group>";
+		};
+		95E703F84DB5A2242F9B82AC = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.xml;
+			path = "SoundMixerControl-Info.plist";
+			sourceTree = "<group>";
+		};
+		96D835E0C0A2B84ED9236D83 = {
+			isa = PBXFileReference;
+			explicitFileType = "wrapper.app-extension";
+			includeInIndex = 0;
+			path = SoundMixerControl.appex;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		97574C8BC3D187821A67E6E8 = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.xml;
+			path = "SoundMixer-Info.plist";
+			sourceTree = "<group>";
+		};
+		AC0F363FBBA9745DD6FBF733 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = DeviceManager.swift;
+			sourceTree = "<group>";
+		};
+		B11C9630F646E4989842D68E = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = StatusItemController.swift;
+			sourceTree = "<group>";
+		};
+		EB3F34FCEA1DB36B76764A47 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = AppDelegate.swift;
+			sourceTree = "<group>";
+		};
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		ACFF4FA0B426F87E965B6940 = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C1750CC268A2818339EE70C3 = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		099515A1F1858E3EFE6B9364 = {
+			isa = PBXGroup;
+			children = (
+				2AFC6C7C6C980C8289A88D40,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		4E741F8E95114727E8203CFD = {
+			isa = PBXGroup;
+			children = (
+				FD4B53768B1618CC75DD100A,
+				6C973DE09E8C97506DC92830,
+				099515A1F1858E3EFE6B9364,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		6C973DE09E8C97506DC92830 = {
+			isa = PBXGroup;
+			children = (
+				0A9BCF1A58FB570666D99AB5,
+			);
+			path = Control;
+			sourceTree = "<group>";
+		};
+		7CB4F5C86BC1495BE5275A82 = {
+			isa = PBXGroup;
+			children = (
+				4E741F8E95114727E8203CFD,
+				FF27D5D2D047DC0455C1F583,
+				F0220EF8F17ECEBD49AC2FAE,
+			);
+			sourceTree = "<group>";
+		};
+		F0220EF8F17ECEBD49AC2FAE = {
+			isa = PBXGroup;
+			children = (
+				40C1506666BB80A217C03B7B,
+				96D835E0C0A2B84ED9236D83,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		FD4B53768B1618CC75DD100A = {
+			isa = PBXGroup;
+			children = (
+				EB3F34FCEA1DB36B76764A47,
+				677F7CC1141E4717D9516158,
+				6E4C3BC8237FA062A4D176D4,
+				AC0F363FBBA9745DD6FBF733,
+				2D0CFECCF87EDD0F19221CD7,
+				0A8F553F7F378E3F4435BAA3,
+				92FBEE698DFCC724F09B9A01,
+				B11C9630F646E4989842D68E,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		FF27D5D2D047DC0455C1F583 = {
+			isa = PBXGroup;
+			children = (
+				97574C8BC3D187821A67E6E8,
+				95E703F84DB5A2242F9B82AC,
+				50B25D506408DC93CBE71520,
+			);
+			path = Generated;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		9F21B7C120063E806DFBDC88 = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B20E288ED4ADB62BBAD5A7EF;
+			buildPhases = (
+				4A01A339E6E78B89E5E34890,
+				C1750CC268A2818339EE70C3,
+				444B0CE9B3F9357C63E9D1DE,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = SoundMixerControl;
+			productName = SoundMixerControl;
+			productReference = 96D835E0C0A2B84ED9236D83;
+			productType = "com.apple.product-type.app-extension";
+		};
+		E3435DDA2687639586BF0B70 = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5505F9AF814A7F0992DE2402;
+			buildPhases = (
+				5571684F9A425F0063410106,
+				ACFF4FA0B426F87E965B6940,
+				7C090629566D5BF0F8AFAEB1,
+				BAE1492BDE49D13FF7E211EB,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				DE15821AEEE6AB070D98D48B,
+			);
+			name = SoundMixer;
+			productName = SoundMixer;
+			productReference = 40C1506666BB80A217C03B7B;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		46F86FAA6BBF9AC94A7E4595 = {
+			isa = PBXProject;
+			attributes = {BuildIndependentTargetsInParallel = 1; LastSwiftUpdateCheck = 2600; LastUpgradeCheck = 2600; };
+			buildConfigurationList = 7EF2517A8FE63F4681EC5EEA;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 7CB4F5C86BC1495BE5275A82;
+			productRefGroup = F0220EF8F17ECEBD49AC2FAE;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				E3435DDA2687639586BF0B70,
+				9F21B7C120063E806DFBDC88,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		444B0CE9B3F9357C63E9D1DE = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7C090629566D5BF0F8AFAEB1 = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		4A01A339E6E78B89E5E34890 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CE60F7943DF8A6A2AEFB5242,
+				72814183C4533766176FF17D,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5571684F9A425F0063410106 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A4A1DF151E56ED6601EC414A,
+				97EF67428F81FE115D20048C,
+				4817E374F2E98B224A0A08B1,
+				B5BDEF73093C5F3A495907AA,
+				CDDE94EE9C48E49A3898F594,
+				EE3B12FC1B95250405305747,
+				2344DD142692D198FB8480E8,
+				7F429060B67EAE3910064A74,
+				B1A527C105A0D8A2D915C3B7,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		DE15821AEEE6AB070D98D48B = {
+			isa = PBXTargetDependency;
+			target = 9F21B7C120063E806DFBDC88;
+			targetProxy = F1D66FDB71544B0E51ACD5A7;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		4C95F91A6D5CD87BB5DB8FDD = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ARCHS = arm64;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 1.0;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		699FCDBED06EC64C8A6B513F = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = NO;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Generated/SoundMixer-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = com.local.SoundMixer;
+				PRODUCT_NAME = SoundMixer;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) SOUNDMIXER_APP";
+			};
+			name = Release;
+		};
+		7C513E0AF231E8CFACFD38EF = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Generated/SoundMixerControl.entitlements;
+				ENABLE_APP_SANDBOX = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Generated/SoundMixerControl-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks @executable_path/../../../../Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = com.local.SoundMixer.Control;
+				PRODUCT_NAME = SoundMixerControl;
+				SKIP_INSTALL = YES;
+			};
+			name = Release;
+		};
+		969595A508627F35A110362C = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ARCHS = arm64;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 1.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		9F33E6D4A348254916A6D898 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Generated/SoundMixerControl.entitlements;
+				ENABLE_APP_SANDBOX = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Generated/SoundMixerControl-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks @executable_path/../../../../Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = com.local.SoundMixer.Control;
+				PRODUCT_NAME = SoundMixerControl;
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
+		};
+		C0DD1C3E4BFC124D878FE440 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = NO;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Generated/SoundMixer-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = com.local.SoundMixer;
+				PRODUCT_NAME = SoundMixer;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) DEBUG SOUNDMIXER_APP";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		5505F9AF814A7F0992DE2402 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C0DD1C3E4BFC124D878FE440,
+				699FCDBED06EC64C8A6B513F,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		7EF2517A8FE63F4681EC5EEA = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				969595A508627F35A110362C,
+				4C95F91A6D5CD87BB5DB8FDD,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B20E288ED4ADB62BBAD5A7EF = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9F33E6D4A348254916A6D898,
+				7C513E0AF231E8CFACFD38EF,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 46F86FAA6BBF9AC94A7E4595;
+}

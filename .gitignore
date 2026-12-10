@@ -1,0 +1,7 @@
+build/
+build.log
+build.status
+.rebuild
+xcuserdata/
+*.xcworkspace/xcuserdata/
+.DS_Store
