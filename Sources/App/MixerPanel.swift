@@ -59,7 +59,7 @@ private struct PanelStack: View {
                         .foregroundStyle(.secondary)
                         .frame(maxWidth: .infinity)
                         .frame(height: 44)
-                        .glassEffect(.regular, in: .rect(cornerRadius: CCMetrics.tileRadius, style: .continuous))
+                        .glassPlatter(CCMetrics.tileRadius)
                         .glassEffectID("empty", in: glass)
                 } else {
                     ForEach(model.sessions) { session in
@@ -110,9 +110,26 @@ private struct PanelStack: View {
 
 // MARK: - Modules
 
+/// Applies Liquid Glass at the level from GlassSettings (follows the system
+/// Liquid Glass setting when it can be read).
+private struct CCGlass<S: Shape>: ViewModifier {
+    let shape: S
+    var interactive = false
+    @ObservedObject private var settings = GlassSettings.shared
+    @Environment(\.colorScheme) private var scheme
+
+    func body(content: Content) -> some View {
+        content.glassEffect(settings.glass(dark: scheme == .dark, interactive: interactive), in: shape)
+    }
+}
+
 private extension View {
+    func ccGlass<S: Shape>(_ shape: S, interactive: Bool = false) -> some View {
+        modifier(CCGlass(shape: shape, interactive: interactive))
+    }
+
     func glassPlatter(_ radius: CGFloat) -> some View {
-        glassEffect(.regular, in: .rect(cornerRadius: radius, style: .continuous))
+        ccGlass(RoundedRectangle(cornerRadius: radius, style: .continuous))
     }
 }
 
@@ -400,7 +417,7 @@ private struct RoundGlassButton: View {
                 .contentShape(Circle())
         }
         .buttonStyle(.plain)
-        .glassEffect(.regular.interactive(), in: .circle)
+        .ccGlass(Circle(), interactive: true)
         .help(help)
         .accessibilityLabel(help)
         .accessibilityAddTraits(isOn ? .isSelected : [])
@@ -426,7 +443,7 @@ private struct PillButton: View {
             .contentShape(Capsule())
         }
         .buttonStyle(.plain)
-        .glassEffect(.regular.interactive(), in: .capsule)
+        .ccGlass(Capsule(), interactive: true)
     }
 }
 

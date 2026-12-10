@@ -37,7 +37,61 @@ final class StatusItemController: NSObject {
         return window.convertToScreen(button.convert(button.bounds, to: nil))
     }
 
-    @objc private func clicked() { onClick() }
+    @objc private func clicked() {
+        let event = NSApp.currentEvent
+        if event?.type == .rightMouseUp || event?.modifierFlags.contains(.control) == true {
+            showMenu()
+        } else {
+            onClick()
+        }
+    }
+
+    // MARK: Right-click menu (glass level)
+
+    private func showMenu() {
+        let glass = GlassSettings.shared
+        let menu = NSMenu()
+
+        let header = NSMenuItem(title: "Glass", action: nil, keyEquivalent: "")
+        header.isEnabled = false
+        menu.addItem(header)
+
+        let follow = NSMenuItem(title: "Match System Setting", action: #selector(followSystem), keyEquivalent: "")
+        follow.target = self
+        follow.state = glass.followSystem ? .on : .off
+        if glass.systemLevel == nil {
+            follow.toolTip = "Couldn't read the Liquid Glass setting; using Clear."
+        }
+        menu.addItem(follow)
+
+        for (index, preset) in GlassSettings.presets.enumerated() {
+            let entry = NSMenuItem(title: preset.0, action: #selector(pickPreset(_:)), keyEquivalent: "")
+            entry.target = self
+            entry.tag = index
+            entry.indentationLevel = 1
+            entry.state = (!glass.followSystem && abs(glass.manualLevel - preset.1) < 0.01) ? .on : .off
+            menu.addItem(entry)
+        }
+
+        menu.addItem(.separator())
+        let quit = NSMenuItem(title: "Quit Sound Mixer", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+        menu.addItem(quit)
+
+        item.menu = menu
+        item.button?.performClick(nil)
+        item.menu = nil
+    }
+
+    @objc private func followSystem() {
+        GlassSettings.shared.followSystem = true
+        GlassSettings.shared.refresh()
+    }
+
+    @objc private func pickPreset(_ sender: NSMenuItem) {
+        let glass = GlassSettings.shared
+        glass.manualLevel = GlassSettings.presets[sender.tag].1
+        glass.followSystem = false
+    }
 
     private func updateIcon(volume: Float, muted: Bool) {
         let name: String

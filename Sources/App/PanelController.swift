@@ -30,6 +30,14 @@ final class FloatingPanel: NSPanel {
     override var canBecomeKey: Bool { true }
     override var canBecomeMain: Bool { false }
 
+    // Liquid Glass draws a pale "inactive" look unless its window has the active
+    // appearance. These private AppKit hooks (used by Xcode's own bezel panels and
+    // apps like volumeHUD, agua and Lunar) keep the full glass without stealing
+    // focus from the app you're using.
+    @objc(_hasActiveAppearanceIgnoringKeyFocus) func _hasActiveAppearanceIgnoringKeyFocus() -> Bool { true }
+    @objc(_hasActiveAppearance) func _hasActiveAppearance() -> Bool { true }
+    @objc(_hasKeyAppearance) func _hasKeyAppearance() -> Bool { true }
+
     /// Esc
     override func cancelOperation(_ sender: Any?) { onDismiss?() }
 
@@ -78,13 +86,15 @@ private struct PanelRoot: View {
     let model: MixerModel
     let onSize: (CGSize) -> Void
     @Environment(\.colorScheme) private var scheme
+    @ObservedObject private var glass = GlassSettings.shared
 
     var body: some View {
         MixerPanel()
             .environmentObject(model)
             .environmentObject(model.devices)
+            .environment(\.appearsActive, true)
             .padding(14)
-            .background(CCBackdrop(radius: 34, dark: scheme == .dark))
+            .background(CCBackdrop(radius: 34, dark: scheme == .dark).opacity(glass.backdropOpacity))
             .fixedSize(horizontal: true, vertical: true)
             .onGeometryChange(for: CGSize.self, of: { $0.size }) { size in onSize(size) }
             // If the window is ever shorter than the content, keep the top visible.
@@ -139,13 +149,10 @@ final class PanelController {
         self.anchor = anchor
         model.refresh()
         model.devices.refreshVolumes()
+        GlassSettings.shared.refresh()
         hosting.layoutSubtreeIfNeeded()
         position(size: contentSize)
         panel.alphaValue = 1
-        // Liquid Glass renders flat and pale in an inactive window, so become
-        // active while the panel is open (as menu bar extras do), and give focus
-        // back on close.
-        NSApp.activate()
         panel.makeKeyAndOrderFront(nil)
         installMonitors()
     }
@@ -155,7 +162,6 @@ final class PanelController {
         panel.orderOut(nil)
         lastHide = Date()
         removeMonitors()
-        if NSApp.isActive { NSApp.hide(nil) }
     }
 
     private func contentSizeChanged(_ size: CGSize) {

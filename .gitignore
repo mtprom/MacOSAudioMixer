@@ -5,3 +5,4 @@ build.status
 xcuserdata/
 *.xcworkspace/xcuserdata/
 .DS_Store
+glass-keys.txt
