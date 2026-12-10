@@ -45,10 +45,6 @@ final class GlassSettings: ObservableObject {
     @Published var backdrop: Backdrop {
         didSet { UserDefaults.standard.set(backdrop.rawValue, forKey: "glass.backdrop") }
     }
-    /// How strong the Control Center backdrop is: 0 = no blur … 1 = heavy blur.
-    @Published var backdropStrength: Double {
-        didSet { UserDefaults.standard.set(backdropStrength, forKey: "glass.backdropStrength.v3") }
-    }
     /// The system setting, if we could find it.
     @Published private(set) var systemLevel: Double?
     @Published private(set) var systemKey: String?
@@ -61,12 +57,10 @@ final class GlassSettings: ObservableObject {
 
     private init() {
         UserDefaults.standard.register(defaults: ["glass.followSystem": true, "glass.manualLevel": 0.25,
-                                                  "glass.backdrop": Backdrop.controlCenter.rawValue,
-                                                  "glass.backdropStrength.v3": 0.29])
+                                                  "glass.backdrop": Backdrop.controlCenter.rawValue])
         followSystem = UserDefaults.standard.bool(forKey: "glass.followSystem")
         manualLevel = UserDefaults.standard.double(forKey: "glass.manualLevel")
         backdrop = Backdrop(rawValue: UserDefaults.standard.string(forKey: "glass.backdrop") ?? "") ?? .controlCenter
-        backdropStrength = UserDefaults.standard.double(forKey: "glass.backdropStrength.v3")
         refresh()
         // System Settings posts these when appearance-related preferences change.
         // AppKit posts this locally when the Liquid Glass setting changes.
@@ -150,8 +144,8 @@ final class GlassSettings: ObservableObject {
     var backdropDim: Double { max(0, min(level, 1) - 0.6) * 0.5 }
 
     /// Control Center backdrop: plain blur whose strength and dimming follow the slider.
-    private var clampedStrength: Double { min(max(backdropStrength, 0), 1) }
-    var ccBlurRadius: CGFloat { CGFloat(12 * clampedStrength) }
-    var ccSaturation: CGFloat { CGFloat(1 + 0.5 * clampedStrength) }
-    var ccDim: Double { clampedStrength * clampedStrength * (0.05 + 0.15 * min(max(level, 0), 1)) }
+    /// A light 2.5 pt blur with barely any dimming, tuned by eye against Control Center.
+    var ccBlurRadius: CGFloat { 2.5 }
+    var ccSaturation: CGFloat { 1.1 }
+    var ccDim: Double { 0.04 * (0.05 + 0.15 * min(max(level, 0), 1)) }
 }
