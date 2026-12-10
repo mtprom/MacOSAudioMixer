@@ -47,7 +47,7 @@ final class GlassSettings: ObservableObject {
     }
     /// How strong the Control Center backdrop is: 0 = no blur … 1 = heavy blur.
     @Published var backdropStrength: Double {
-        didSet { UserDefaults.standard.set(backdropStrength, forKey: "glass.backdropStrength") }
+        didSet { UserDefaults.standard.set(backdropStrength, forKey: "glass.backdropStrength.v2") }
     }
     /// The system setting, if we could find it.
     @Published private(set) var systemLevel: Double?
@@ -62,11 +62,11 @@ final class GlassSettings: ObservableObject {
     private init() {
         UserDefaults.standard.register(defaults: ["glass.followSystem": true, "glass.manualLevel": 0.25,
                                                   "glass.backdrop": Backdrop.controlCenter.rawValue,
-                                                  "glass.backdropStrength": 0.3])
+                                                  "glass.backdropStrength.v2": 0.08])
         followSystem = UserDefaults.standard.bool(forKey: "glass.followSystem")
         manualLevel = UserDefaults.standard.double(forKey: "glass.manualLevel")
         backdrop = Backdrop(rawValue: UserDefaults.standard.string(forKey: "glass.backdrop") ?? "") ?? .controlCenter
-        backdropStrength = UserDefaults.standard.double(forKey: "glass.backdropStrength")
+        backdropStrength = UserDefaults.standard.double(forKey: "glass.backdropStrength.v2")
         refresh()
         // System Settings posts these when appearance-related preferences change.
         // AppKit posts this locally when the Liquid Glass setting changes.
@@ -139,7 +139,7 @@ final class GlassSettings: ObservableObject {
         let l = min(max(level, 0), 1)
         let useClear = l < 0.6
         var g: Glass = useClear ? .clear : .regular
-        let tint = useClear ? l * 0.04 : 0.04 + (l - 0.6) * 0.6
+        let tint = useClear ? 0 : (l - 0.6) * 0.6
         if tint > 0.01 {
             g = g.tint((dark ? Color.black : Color.white).opacity(tint))
         }
@@ -151,7 +151,7 @@ final class GlassSettings: ObservableObject {
 
     /// Control Center backdrop: plain blur whose strength and dimming follow the slider.
     private var clampedStrength: Double { min(max(backdropStrength, 0), 1) }
-    var ccBlurRadius: CGFloat { CGFloat(1 + 19 * clampedStrength) }
-    var ccSaturation: CGFloat { CGFloat(1 + 0.6 * clampedStrength) }
-    var ccDim: Double { clampedStrength * (0.06 + 0.16 * min(max(level, 0), 1)) }
+    var ccBlurRadius: CGFloat { CGFloat(12 * clampedStrength) }
+    var ccSaturation: CGFloat { CGFloat(1 + 0.5 * clampedStrength) }
+    var ccDim: Double { clampedStrength * clampedStrength * (0.05 + 0.15 * min(max(level, 0), 1)) }
 }
