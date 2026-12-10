@@ -47,7 +47,7 @@ final class GlassSettings: ObservableObject {
     }
     /// How strong the Control Center backdrop is: 0 = no blur … 1 = heavy blur.
     @Published var backdropStrength: Double {
-        didSet { UserDefaults.standard.set(backdropStrength, forKey: "glass.backdropStrength.v2") }
+        didSet { UserDefaults.standard.set(backdropStrength, forKey: "glass.backdropStrength.v3") }
     }
     /// The system setting, if we could find it.
     @Published private(set) var systemLevel: Double?
@@ -62,11 +62,11 @@ final class GlassSettings: ObservableObject {
     private init() {
         UserDefaults.standard.register(defaults: ["glass.followSystem": true, "glass.manualLevel": 0.25,
                                                   "glass.backdrop": Backdrop.controlCenter.rawValue,
-                                                  "glass.backdropStrength.v2": 0.08])
+                                                  "glass.backdropStrength.v3": 0.29])
         followSystem = UserDefaults.standard.bool(forKey: "glass.followSystem")
         manualLevel = UserDefaults.standard.double(forKey: "glass.manualLevel")
         backdrop = Backdrop(rawValue: UserDefaults.standard.string(forKey: "glass.backdrop") ?? "") ?? .controlCenter
-        backdropStrength = UserDefaults.standard.double(forKey: "glass.backdropStrength.v2")
+        backdropStrength = UserDefaults.standard.double(forKey: "glass.backdropStrength.v3")
         refresh()
         // System Settings posts these when appearance-related preferences change.
         // AppKit posts this locally when the Liquid Glass setting changes.
